@@ -6,6 +6,7 @@ Playwright practice project with TypeScript examples and browser tests.
 
 - Node.js
 - npm
+- Chromium installed for Playwright
 
 ## Setup
 
@@ -30,17 +31,33 @@ List the test cases Playwright discovers:
 npx playwright test --list
 ```
 
-By default, Playwright discovers test files named `*.spec.ts` or `*.test.ts` under `tests`. A file with another name, such as `02_multiple_context.ts` or `03_normal_pw.ts`, is not automatically included. Those files currently launch a browser directly rather than declaring tests with `test(...)`, so renaming them alone will not make them runnable by the test runner.
+Run a specific test file:
+
+```powershell
+npx playwright test tests/05_Locator_Commands/12_Project_VWO_Freetrial.spec.ts
+```
+
+Open the HTML report after a test run:
+
+```powershell
+npx playwright show-report
+```
 
 ## Project layout
 
 | Path | Description |
 | --- | --- |
-| `playwright.config.ts` | Playwright configuration; currently runs tests in Chromium |
-| `tests/01_example.spec.ts` | Example Playwright test |
-| `tests/04_tta-verify.spec.ts` | Navigation practice test |
-| `tests/example.spec.ts` | Example tests for the Playwright website |
-| `tests/02_multiple_context.ts` | Standalone multiple-browser-context example |
-| `tests/03_normal_pw.ts` | Standalone browser and page example |
+| `playwright.config.ts` | Playwright configuration; runs tests in Chromium |
+| `tests/01_Playwright_Basics/` | Basic Playwright tests and browser examples |
+| `tests/02_Test_Annotations/` | Test annotations and describe block examples |
+| `tests/03_Playwright_Codegen/` | Tests created with Playwright Codegen |
+| `tests/04_BCP_Browser_BrowserContext_Page/` | Browser, BrowserContext, and Page examples |
+| `tests/05_Locator_Commands/` | Locator commands and VWO project scenarios |
+
+The VWO practice tests in `tests/05_Locator_Commands/` demonstrate element locating, form input, checkbox selection, button clicks, and error message assertions.
+
+## Test discovery
+
+Playwright discovers files named `*.spec.ts` or `*.test.ts` under `tests/`. Run `npx playwright test --list` to view the tests detected for the current project.
 
 Playwright HTML reports are written to `playwright-report/`; test results are written to `test-results/`.
