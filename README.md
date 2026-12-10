@@ -35,13 +35,19 @@ Run a specific test file:
 
 ```powershell
 npx playwright test tests/05_Locator_Commands/12_Project_VWO_Freetrial.spec.ts
-npx playwright test tests/05_Locator_Commands/14_Project_TTA_Student_Login.spec.ts
+npx playwright test tests/06_Playwright_Locators/15_TTA_Cart.login.spec.ts
 ```
 
 Open the HTML report after a test run:
 
 ```powershell
 npx playwright show-report
+```
+
+Serve the Allure report after running tests:
+
+```powershell
+npm exec -- allure serve .\allure-results
 ```
 
 ## Project layout
@@ -54,8 +60,12 @@ npx playwright show-report
 | `tests/03_Playwright_Codegen/` | Tests created with Playwright Codegen |
 | `tests/04_BCP_Browser_BrowserContext_Page/` | Browser, BrowserContext, and Page examples |
 | `tests/05_Locator_Commands/` | Locator commands and VWO, Katalon Cura, and Testing Academy project scenarios |
+| `tests/06_Playwright_Locators/` | Playwright locator practice and Testing Academy cart scenarios |
+| `utils/CustomReporter.ts` | Custom reporter that prints test progress and a run summary |
 
-The project scenarios in `tests/05_Locator_Commands/` demonstrate element locating, form input, checkbox selection, button clicks, login flows, and error or success message assertions.
+The project scenarios in `tests/05_Locator_Commands/` and `tests/06_Playwright_Locators/` demonstrate element locating, form input, checkbox selection, button clicks, login flows, and error or success message assertions.
+
+Playwright is configured to generate an HTML report in `playwright-report/`, Allure results in `allure-results/`, and a custom test summary in the console.
 
 ## Test discovery
 
