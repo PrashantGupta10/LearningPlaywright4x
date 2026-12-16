@@ -25,6 +25,12 @@ Run the Playwright test suite:
 npx playwright test
 ```
 
+Playwright discovers `*.spec.ts` and `*.test.ts` files under `tests/`. Some
+examples use external demo sites, and the session-storage test requires a local
+`user-session.json` created by `tests/07_Session_Storage/SessionStorage.ts`.
+That helper reads `VWO_USER` and `VWO_PASS` from a local `.env` file; neither
+the credentials nor the session file should be committed.
+
 List the test cases Playwright discovers:
 
 ```powershell
@@ -61,14 +67,23 @@ npm exec -- allure serve .\allure-results
 | `tests/04_BCP_Browser_BrowserContext_Page/` | Browser, BrowserContext, and Page examples |
 | `tests/05_Locator_Commands/` | Locator commands and VWO, Katalon Cura, and Testing Academy project scenarios |
 | `tests/06_Playwright_Locators/` | Playwright locator practice and Testing Academy cart scenarios |
+| `tests/07_Session_Storage/` | Saving and reusing an authenticated browser session |
+| `tests/08_CustomReporter/` | Custom reporter and step-attachment examples |
+| `tests/09_Multiple_Element_Filter/` | Filtering and interacting with multiple matching elements |
+| `tests/10_Webtables/` | Reading and filtering web-table rows |
+| `tests/Practice/` | Additional practice tests |
 | `utils/CustomReporter.ts` | Custom reporter that prints test progress and a run summary |
 
 The project scenarios in `tests/05_Locator_Commands/` and `tests/06_Playwright_Locators/` demonstrate element locating, form input, checkbox selection, button clicks, login flows, and error or success message assertions.
 
-Playwright is configured to generate an HTML report in `playwright-report/`, Allure results in `allure-results/`, and a custom test summary in the console.
+Playwright generates an HTML report in `playwright-report/`, Allure results in
+`allure-results/`, and a custom HTML report with supporting artifacts in
+`tta-report/`. These are generated output folders and are not intended for
+version control.
 
 ## Test discovery
 
 Playwright discovers files named `*.spec.ts` or `*.test.ts` under `tests/`. Run `npx playwright test --list` to view the tests detected for the current project.
 
-Playwright HTML reports are written to `playwright-report/`; test results are written to `test-results/`.
+Playwright HTML reports are written to `playwright-report/`; test results are
+written to `test-results/`.
