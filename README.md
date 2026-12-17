@@ -42,6 +42,8 @@ Run a specific test file:
 ```powershell
 npx playwright test tests/05_Locator_Commands/12_Project_VWO_Freetrial.spec.ts
 npx playwright test tests/06_Playwright_Locators/15_TTA_Cart.login.spec.ts
+npx playwright test tests/10_Webtables/25_WT_Pagination.spec.ts
+npx playwright test tests/11_Web_Select_DropDown/28_L2_DropDown.spec.ts
 ```
 
 Open the HTML report after a test run:
@@ -70,11 +72,17 @@ npm exec -- allure serve .\allure-results
 | `tests/07_Session_Storage/` | Saving and reusing an authenticated browser session |
 | `tests/08_CustomReporter/` | Custom reporter and step-attachment examples |
 | `tests/09_Multiple_Element_Filter/` | Filtering and interacting with multiple matching elements |
-| `tests/10_Webtables/` | Reading and filtering web-table rows |
+| `tests/10_Webtables/` | Reading, filtering, selecting, and navigating web-table rows |
+| `tests/11_Web_Select_DropDown/` | Native and custom dropdown selection examples |
 | `tests/Practice/` | Additional practice tests |
 | `utils/CustomReporter.ts` | Custom reporter that prints test progress and a run summary |
 
 The project scenarios in `tests/05_Locator_Commands/` and `tests/06_Playwright_Locators/` demonstrate element locating, form input, checkbox selection, button clicks, login flows, and error or success message assertions.
+
+The web-table examples include single-row filtering, checkbox selection, row
+iteration, and pagination loops. The dropdown examples demonstrate native
+`<select>` options, searchable dropdowns, multi-select dropdowns, creatable
+options, and asynchronous option loading.
 
 Playwright generates an HTML report in `playwright-report/`, Allure results in
 `allure-results/`, and a custom HTML report with supporting artifacts in
