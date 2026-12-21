@@ -74,6 +74,8 @@ npm exec -- allure serve .\allure-results
 | `tests/09_Multiple_Element_Filter/` | Filtering and interacting with multiple matching elements |
 | `tests/10_Webtables/` | Reading, filtering, selecting, and navigating web-table rows |
 | `tests/11_Web_Select_DropDown/` | Native and custom dropdown selection examples |
+| `tests/12_iframe_Windows/` | Working with iframes, nested frames, framesets, and popup windows |
+| `tests/13_JS_Alerts/` | Handling JavaScript alert and prompt dialogs |
 | `tests/Practice/` | Additional practice tests |
 | `utils/CustomReporter.ts` | Custom reporter that prints test progress and a run summary |
 
@@ -83,6 +85,11 @@ The web-table examples include single-row filtering, checkbox selection, row
 iteration, and pagination loops. The dropdown examples demonstrate native
 `<select>` options, searchable dropdowns, multi-select dropdowns, creatable
 options, and asynchronous option loading.
+
+The iframe and window examples practice locating content in frames, navigating
+nested frames and framesets, and handling popup pages. The JavaScript dialog
+examples demonstrate accepting alerts and prompts and checking the resulting
+page content.
 
 Playwright generates an HTML report in `playwright-report/`, Allure results in
 `allure-results/`, and a custom HTML report with supporting artifacts in
