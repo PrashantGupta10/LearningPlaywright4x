@@ -1,6 +1,6 @@
 import { test, expect, Locator, FrameLocator } from '@playwright/test';
 
-test('Verify Advance Custom DropDowns', async ({ page }) => {
+test('Verify Nested iframes', async ({ page }) => {
     await page.goto('https://selectorshub.com/iframe-scenario/');
     // The page also has a hidden iframe with the same ID.
     let frame1: FrameLocator = page.frameLocator('iframe#pact1:visible');

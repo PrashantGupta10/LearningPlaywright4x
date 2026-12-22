@@ -1,6 +1,6 @@
 import { test, expect, Locator, FrameLocator } from '@playwright/test';
 
-test('Verify Advance Custom DropDowns', async ({ page }) => {
+test('Verify Multiple frames and their elements', async ({ page }) => {
   await page.goto('https://app.thetestingacademy.com/playwright/frames/multi-frames');
 
   let mainFrame: FrameLocator = await page.frameLocator('[name="main"]');
